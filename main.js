@@ -49,6 +49,8 @@
     else{p.textContent=t.length===1?N[t[0]]+'が近そうです。':t.length===2?t.map(function(f){return N[f]}).join('と')+'、どちらも合いそうです。':'3つの部門、どれも楽しめそうです。';
       t.length===1?(add('#'+t[0],'仕事を見る','dark'),add('entry.html?field='+t[0],'この部門に応募する','white')):(t.forEach(function(f){add('#'+f,N[f].replace(/部門$/,'')+'を見る','white')}),add('entry.html?field=multi','まとめて応募する','dark'))}
     var la=D.querySelector('.talk .line').cloneNode(true);la.dataset.line='pick';b.appendChild(la);
+    // スマホは選択肢の下に結果が隠れるので、見える位置まで送る
+    if(matchMedia('(max-width:760px)').matches)R.scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
     track('field_pick',{field:k.length?t.join('+'):'undecided'});
   })})}
   // 受付前：押す前に「まだ応募できない」と分かる言葉にする
